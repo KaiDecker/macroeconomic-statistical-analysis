@@ -32,9 +32,12 @@
 │   ├── main.tex
 │   ├── main.pdf
 │   └── chapters/
-└── homework/
-    ├── 01-timber-supply-demand/
-    └── 02-forestry-investment-rate/
+├── homework/
+│   ├── 01-timber-supply-demand/
+│   └── 02-forestry-investment-rate/
+├── CONTRIBUTING.md / CONTRIBUTING.zh-CN.md
+├── LICENSE
+└── README.md / README.zh-CN.md
 ```
 
 每次作业的目录均包含 `main.tex` 和对应的 `main.pdf`。
@@ -52,3 +55,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 讲义按课程课件第二章至第八章整理。校订清单记录相关课件页码、原文和校订依据。原始课件 PDF 和文字提取稿保留在本地供核对。[校订清单](lecture/校订清单.md)
 
 第一次作业将不同木材产品统一折算为原木材积。第二次作业将 2025 年的协调投资率作为模型外推值，并比较不同估计样本对结果的影响。数据来源与指标定义见各篇作业。[作业目录](homework/README.md)
+
+## 参与整理
+
+修正讲义或作业时，请注明文件、章节或题号，以及建议改法、资料来源或计算过程。[参与整理说明](CONTRIBUTING.zh-CN.md)
+
+## 许可证
+
+仓库作者有权授权的原创内容采用知识共享署名 4.0 国际许可协议（CC BY 4.0）。分享或改编时，请署名 KaiDecker，链接至本仓库和许可证，并注明修改情况。第三方课程资料、图示、引文和数据仍适用各自的权利条款。[许可证全文](LICENSE)

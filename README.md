@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Student study materials for **Macroeconomic Statistical Analysis** at Beijing Forestry University, taught by **Zhang Ying (张颖)** at the School of Economics and Management. The lecture notes and assignments are in Chinese and typeset with LaTeX.
+Student study materials for **Macroeconomic Statistical Analysis** at Beijing Forestry University, taught by **Zhang Ying** at the School of Economics and Management. The lecture notes and assignments are in Chinese and typeset with LaTeX.
 
 ## Read the materials
 
@@ -32,9 +32,12 @@ Student study materials for **Macroeconomic Statistical Analysis** at Beijing Fo
 │   ├── main.tex
 │   ├── main.pdf
 │   └── chapters/
-└── homework/
-    ├── 01-timber-supply-demand/
-    └── 02-forestry-investment-rate/
+├── homework/
+│   ├── 01-timber-supply-demand/
+│   └── 02-forestry-investment-rate/
+├── CONTRIBUTING.md / CONTRIBUTING.zh-CN.md
+├── LICENSE
+└── README.md / README.zh-CN.md
 ```
 
 Each homework directory contains a `main.tex` and the corresponding `main.pdf`.
@@ -52,3 +55,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 The notes follow the course slides for Chapters 2–8. The correction log records the slide page, the original wording, and the reason for each correction where available. The original slide PDFs and text extracts are kept locally for comparison. [Correction log](lecture/校订清单.md)
 
 Homework 1 uses roundwood equivalents to compare quantities across products. Homework 2 reports the 2025 rate as a model extrapolation and documents how the estimate changes with the estimation sample. See the assignments for data sources and definitions. [Homework index](homework/README.md)
+
+## Contributing
+
+For corrections to the lecture notes or assignments, include the file, section or question number, and the correction with its source or calculation. [Contribution guide](CONTRIBUTING.md)
+
+## License
+
+Original contributions that the repository author has authority to license are available under Creative Commons Attribution 4.0 International (CC BY 4.0). When sharing or adapting those contributions, credit KaiDecker, link to this repository and the license, and indicate any changes. Third-party course material, figures, quotations, and data remain subject to their respective rights. [License text](LICENSE)
