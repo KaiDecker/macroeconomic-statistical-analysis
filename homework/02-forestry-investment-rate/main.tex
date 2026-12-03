@@ -1,0 +1,279 @@
+% !TeX program = xelatex
+% 封面单独设置；正文与此前木材供需论文采用相同字体、页边距和摘要格式。
+\documentclass[UTF8,a4paper,12pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,longtable}
+\usepackage{caption,placeins,indentfirst,xurl}
+\usepackage[super,square,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={2000—2025年我国林业优化投资率测算},
+ pdfauthor={咸蛋超人迪卡},pdfsubject={宏观经济统计分析课程作业}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\linespread{1.2}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\ctexset{
+ section={format=\large\heiti,beforeskip=1.0em,afterskip=0.45em},
+ subsection={format=\normalsize\heiti,beforeskip=0.7em,afterskip=0.25em}
+}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\figsource}[1]{\par\smallskip{\footnotesize\raggedright #1\par}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\urlstyle{same}
+\title{2000—2025年我国林业优化投资率测算}
+\author{}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{%
+ \begin{center}
+ \vspace*{0.2em}
+ {\fontsize{17}{23}\selectfont\heiti\@title\par}
+ \end{center}
+ \vspace{0.4em}
+}
+\makeatother
+\input{numbers.tex}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{cover.tex}
+\hypersetup{pageanchor=true}
+\maketitle
+\begingroup
+\small\linespread{1.12}\selectfont
+\noindent\textbf{摘要：}林业投资具有回收周期长、生态效益跨期实现等特点，分析投资与产出的动态关系有助于认识林业资金配置的变化。本文依据官方统计年鉴和年度发展报告，采用2000—2024年25期数据，以产业总产值和投资完成额构造双模型分析框架，通过约束最小二乘估计考伊克分布滞后模型，测算2000—2025年的模型协调投资率。结果表明，实际投入产出比由2000年的4.72\%上升至2011年的8.60\%，此后总体下降，2024年为3.71\%；模型协调投资率由2000年的13.78\%降至2024年的5.17\%，2025年外推值约为5.13\%。投资方程的滞后系数为0.9670，表明拟合关系具有较强的持续性。上述测算以非投资分配代理量及现价衔接序列为基础，反映给定模型下的协调比例。林业投资管理应结合生态建设与产业经营的不同目标，重视长期资金保障、项目绩效及统计口径的一致性。\par
+\smallskip
+\noindent\textbf{关键词：}林业投资；考伊克模型；分布滞后；投资率；林草产业\par
+\endgroup
+
+\vspace{0.8em}
+\begin{center}
+\normalsize\bfseries
+Estimating Optimized Forestry Investment Rates in China, 2000--2025:\\[0.15em]
+An Analysis Using the Koyck Distributed Lag Model
+\end{center}
+\begingroup
+\small\linespread{1.12}\selectfont
+\noindent\textbf{Abstract:} Forestry investment has a long payback period and generates ecological benefits over time. This study examines its dynamic relationship with output using official statistical yearbooks and annual development reports. A dual-equation framework is constructed from gross industry output and completed investment, and Koyck distributed lag models are fitted by constrained least squares using 25 annual observations from 2000 to 2024. Model-implied coordination rates are then calculated for 2000--2025. The observed investment-to-output ratio rose from 4.72\% in 2000 to 8.60\% in 2011 and subsequently declined to 3.71\% in 2024. The model-implied rate decreased from 13.78\% in 2000 to 5.17\% in 2024, with a one-step extrapolation of approximately 5.13\% for 2025. The lag coefficient in the investment equation is 0.9670, indicating strong persistence in the fitted relationship. These estimates rely on a proxy for non-investment allocation and a linked series at current prices, and represent coordination rates under the stated model. Forestry investment management should distinguish ecological objectives from commercial activities and emphasize stable long-term funding, project performance, and consistent statistical definitions.\par
+\smallskip
+\noindent\textbf{Keywords:} forestry investment; Koyck model; distributed lag; investment rate; forestry and grassland industries\par
+\endgroup
+\vspace{0.4em}
+
+\section{引言}
+林业投资既服务于木材及其他林产品生产，也承担森林保护、生态修复和基础设施建设等任务。与回收周期较短的生产活动相比，造林和森林经营的投入往往需要经过较长时间才能形成产出，部分生态效益还会在多个时期持续实现。因此，评价林业投入不能只考察当年投资规模，还应分析投资与产出之间的跨期联系。
+
+考伊克分布滞后模型通过几何递减的滞后结构，将历史投入的持续影响转化为便于估计的动态方程\cite{koyck}。本文分别拟合非投资分配代理量、投资完成额与产值的关系，构建双模型，求取两条方程能够共同满足的投资分配比例。将这一思路用于林业领域，有助于在明确指标含义的基础上比较实际投入产出比与模型协调投资率的变化。
+
+本文依据官方统计资料，采用2000—2024年25期年度数据估计模型，补入1999年产值作为初始滞后项，并以2024年产值对2025年进行一步外推。研究首先说明数据来源及变量构造，随后推导并估计模型，最后分析逐年测算结果及其在林业投资管理中的适用范围。
+
+\section{数据来源与指标说明}
+\subsection{数据来源和处理}
+产值资料来自国家林业和草原局网站公布的历年《中国林业发展报告》及《中国林业和草原统计年鉴》。投资资料统一采用《中国林业和草原统计年鉴2024》“全国历年林业投资完成情况”表，其中2023年采用该表修订后的数值\cite{reports,yearbooks,yearbook2024}。全部金额换算为亿元，按现价计算。
+
+1999—2011年产值主要取自年度发展报告；其中2010年按《2012年中国林业发展报告》公布的2011年产值30597亿元及同比增加7818亿元，得到22779亿元。2012—2018年采用公开报告按“万亿元”公布的数值，保留原有的约数性质。2019—2024年优先采用统计年鉴表内值。
+
+投资年鉴注明，2019年起包含草原投资完成额；产值资料则从2020年起采用林草产业合计，2019年及此前采用林业产业口径。因此，本文使用的是可获得的年度衔接序列，跨越口径调整年份时需结合这一变化理解结果。数据和逐年计算结果见表\ref{tab:annual}。
+
+\subsection{变量定义}
+记$Y_t$为第$t$年林业（后期为林草）产业总产值，$I_t$为投资完成额，定义实际投入产出比为$r_t^{\mathrm{obs}}=I_t/Y_t$。为对应双模型的分配关系，构造非投资分配代理量$C_t=Y_t-I_t$。
+
+由于缺少与产值序列相匹配的林业最终消费数据，$C_t$仅作为非投资分配的计算代理量，并非独立统计的消费指标。其构造直接包含$Y_t$，因而与产值存在数学联系。产业总产值包含中间投入，与GDP或增加值的核算含义不同，因此本文将“优化投资率”界定为给定模型下的协调分配比例。
+
+\section{模型构建与测算方法}
+\subsection{分布滞后模型的变换}
+投资具有持续影响，某年的产出可能同时受到当期和以前各期投入的影响。考伊克模型假定各期影响按几何级数递减\cite{koyck}：
+\begin{equation}
+ Y_t=\alpha+\sum_{j=0}^{\infty}\beta\lambda^j X_{t-j}+u_t,
+ \qquad 0\leq\lambda<1 .
+\end{equation}
+将滞后一期的方程乘以$\lambda$并从原式中相减，可得
+\begin{equation}
+ Y_t=a+bX_t+\lambda Y_{t-1}+v_t,
+ \quad a=\alpha(1-\lambda),\quad b=\beta,\quad v_t=u_t-\lambda u_{t-1}.
+\end{equation}
+其中$b$为当期影响系数，$\lambda$刻画滞后影响的持续性。$\lambda$越接近1，影响衰减越慢；$\lambda=0$时，模型退化为仅含当期解释变量的形式。
+
+\subsection{双模型的联立求解}
+分别以非投资分配代理量和投资完成额为当期解释变量，建立以下两个模型：
+\begin{align}
+ Y_t&=a_c+b_cC_t+\lambda_cY_{t-1}+v_{ct},\\
+ Y_t&=a_i+b_iI_t+\lambda_iY_{t-1}+v_{it}.
+\end{align}
+计算协调投资率时，忽略扰动项，并令$C_t^*+I_t^*=Y_t^*$。星号表示模型给出的协调量。设
+\[
+ A_t=a_c+\lambda_cY_{t-1},\qquad B_t=a_i+\lambda_iY_{t-1},
+ \qquad D=b_c+b_i-b_cb_i,
+\]
+则联立方程为
+\begin{equation}
+ Y_t^*=A_t+b_c(Y_t^*-I_t^*),\qquad
+ Y_t^*=B_t+b_iI_t^*.
+\end{equation}
+当$D\ne0$时，解为
+\begin{equation}
+ Y_t^*=\frac{b_iA_t+b_cB_t}{D},\qquad
+ I_t^*=\frac{A_t+(b_c-1)B_t}{D}.
+\end{equation}
+由此得到模型协调投资率
+\begin{equation}\label{eq:rate}
+ \boxed{\displaystyle r_t^*=\frac{I_t^*}{Y_t^*}
+ =\frac{a_c+(b_c-1)a_i+[\lambda_c+(b_c-1)\lambda_i]Y_{t-1}}
+ {b_ia_c+b_ca_i+(b_i\lambda_c+b_c\lambda_i)Y_{t-1}} .}
+\end{equation}
+式\eqref{eq:rate}以联立解$Y_t^*$为分母，表示模型产值中协调投资额所占的比重。参数确定后，可由上一年实际产值计算当年的$r_t^*$。2025年的外推据此进行，无需预先给定该年的实际投资额。
+
+这一联立解的经济含义是：在给定上期产值和估计参数的条件下，投资与非投资分配对应同一个模型产值，并满足两者之和等于该产值的分配关系。除$D\ne0$保证解的唯一性外，还需满足$Y_t^*>0$及$0\leq I_t^*\leq Y_t^*$，才能将其解释为有效的分配比例。本文以这种模型内部的协调性作为“优化”的具体含义，未另设利润或社会福利最大化目标。
+
+\section{实证结果与分析}
+\subsection{参数估计}
+先进行无约束最小二乘估计，非投资分配代理方程的滞后系数为$\OlsLc$，不满足几何递减条件。因此，最终按$b\geq0$、$0\leq\lambda<1$进行约束最小二乘拟合，结果见表\ref{tab:fit}。其中非投资分配代理方程的$\lambda_c$落在0的边界，投资方程的无约束解已满足条件。计算使用完整精度，下列系数作适当保留。
+\begin{table}[htbp]
+\centering\small
+\caption{2000—2024年约束估计结果}\label{tab:fit}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lrr}
+\toprule
+指标 & 非投资分配代理方程 & 投资方程\\
+\midrule
+常数项$a$ & \Ac & \Ai\\
+当期系数$b$ & \Bc & \Bi\\
+滞后系数$\lambda$ & 0 & \Li\\
+拟合优度$R^2$ & \Rc & \Ri\\
+残差Durbin--Watson统计量 & \Dwc & \Dwi\\
+样本量 & 25 & 25\\
+\bottomrule
+\end{tabular}
+\end{table}
+由此得到
+\begin{align}
+ \widehat Y_t&=\Ac+\Bc C_t,\\
+ \widehat Y_t&=\Ai+\Bi I_t+\Li Y_{t-1}.
+\end{align}
+非投资分配代理方程在该样本下退化为无滞后形式，因此所得结果属于带边界解的近似测算。该方程的高$R^2$部分来自$C_t=Y_t-I_t$所形成的机械联系，不能作为独立经济解释力的证据；共同趋势也可能提高拟合程度。残差表现出较强序列相关，变换后的误差还可能与滞后因变量相关。因此，约束最小二乘在此仅用于描述性拟合。
+
+\FloatBarrier
+\subsection{投资率测算及2025年外推}
+将估计系数代入式\eqref{eq:rate}，整理为
+\begin{equation}\label{eq:numeric}
+ r_t^*=\frac{\Pzero+\Pone Y_{t-1}}
+ {\Qzero+\Qone Y_{t-1}}.
+\end{equation}
+《中国林业和草原统计年鉴2024》公布的2024年产值为1049619651万元，即$Y_{2024}=104961.9651$亿元。代入可得
+\begin{equation}
+ r_{2025}^*=\frac{\Pzero+\Pone\times104961.9651}
+ {\Qzero+\Qone\times104961.9651}
+ \approx 0.0513=\boxed{\RateTwentyFive\%}.
+\end{equation}
+相应的模型协调产值约为111875亿元，协调投资额约为5738亿元，两者均为联立方程计算值。公开信息中的2025年林草产业总产值“近11万亿元”\cite{news2025}仅作背景参照，没有当作精确观测值纳入参数估计。
+
+逐年结果见表\ref{tab:annual}。2000—2024年的模型比率均使用同一组全样本参数，属于回溯测算；2025年为一步外推。各年的协调投资、非投资分配和产值解均为正，将其代回两条方程可得到一致结果。
+\FloatBarrier
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{5.3pt}
+\begin{longtable}{crrrrl}
+\caption{2000—2025年基础资料与投资率计算结果}\label{tab:annual}\\
+\toprule
+年份 & $Y_t$（亿元） & $I_t$（亿元） & $r_t^{\mathrm{obs}}$（\%） & $r_t^*$（\%） & 结果性质\\
+\midrule
+\endfirsthead
+\multicolumn{6}{c}{表\thetable\quad 2000—2025年基础资料与投资率计算结果（续）}\\
+\toprule
+年份 & $Y_t$（亿元） & $I_t$（亿元） & $r_t^{\mathrm{obs}}$（\%） & $r_t^*$（\%） & 结果性质\\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\footnotesize 续下页}\\
+\endfoot
+\endlastfoot
+\input{annual_table.tex}
+\end{longtable}
+\endgroup
+\figsource{注：实际比率为$I_t/Y_t$，模型比率为$I_t^*/Y_t^*$。2012—2018年产值采用公开报告约数；2025年产值按“近11万亿元”列示，因未取得同口径投资完成额，不计算实际比率。该年模型比率由2024年产值外推。表内小数仅为展示精度。2000年的滞后产值取1999年的3187.7亿元。}
+\figsource{来源：产值据历年发展报告及统计年鉴\cite{reports,yearbooks,yearbook2024,news2025}；投资完成额统一据2024年年鉴修订序列。}
+\FloatBarrier
+
+\subsection{实际投入产出比与模型投资率的变化}
+图\ref{fig:rates}展示了两类比率的年度变化。实际投入产出比在样本前期上升，后期总体下降；模型协调投资率则呈现先较快下降、后逐渐趋缓的特征。
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/investment_rates.pdf}
+\caption{实际投入产出比与模型协调投资率的变化}
+\label{fig:rates}
+\figsource{注：实线为样本期结果，末端虚线为2025年一步外推。两类比率的分母分别为实际产值与模型协调产值。根据表\ref{tab:annual}数据绘制。}
+\end{figure}
+
+实际投入产出比由2000年的4.72\%上升至2011年的8.60\%，此后总体下降，2024年为\ActualTwentyFour\%。这说明在所用现价统计资料中，后期投资完成额的增长速度低于产业总产值，投入产出比下降。
+
+模型协调投资率由2000年的13.78\%下降至2010年的7.17\%、2020年的5.26\%，2025年外推值约为\RateTwentyFive\%。这一变化与式\eqref{eq:numeric}的结构有关。记$L=Y_{t-1}$，将该式写为$r^*(L)=(p_0+p_1L)/(q_0+q_1L)$，其中$p_0,p_1,q_0,q_1$依次为式中的四个系数。在本次估计参数下，$p_1q_0-p_0q_1<0$，故
+\[
+ \frac{\mathrm{d}r^*(L)}{\mathrm{d}L}
+ =\frac{p_1q_0-p_0q_1}{(q_0+q_1L)^2}<0.
+\]
+因此，当上一年产值增加时，模型协调投资率随之下降。又因本次估计得到$\lambda_c=0$、$b_c>0$且$\lambda_i>0$，由式\eqref{eq:rate}可得
+\begin{equation}\label{eq:limit}
+ \lim_{Y_{t-1}\to\infty}r_t^*
+ =\frac{\lambda_c+(b_c-1)\lambda_i}{b_i\lambda_c+b_c\lambda_i}
+ =\frac{b_c-1}{b_c}\approx\Asymptotic\%.
+\end{equation}
+该极限由非投资分配代理方程的当期系数决定，常数项相对作用的减弱使曲线逐渐趋缓。可见，长期下降既体现样本参数的估计结果，也由模型的代数结构所决定。
+
+\FloatBarrier
+\subsection{样本敏感性与稳健性检验}
+为考察测算结果对样本选择的敏感程度，分别使用2000—2024年全样本、剔除2019年后的样本及2000—2018年样本重新估计两条方程。三组估计采用相同的参数约束和求解方法；剔除2019年仅删除该年的回归观测，2020年的滞后变量仍取实际2019年产值。各组均代入$Y_{2024}=104961.9651$亿元，比较固定产值条件下的2025年协调投资率，结果见表\ref{tab:sensitivity}。其中，2000—2018年组属于参数敏感性比较，并非仅凭2018年及以前信息作出的2025年预测。
+\begin{table}[htbp]
+\centering\small
+\caption{不同估计样本下的参数与2025年协调投资率}\label{tab:sensitivity}
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule
+指标 & 全样本 & 剔除2019年 & 2000—2018年\\
+\midrule
+\input{sensitivity_table.tex}
+\end{tabular}
+\figsource{注：$c$、$i$分别表示非投资分配代理方程和投资方程。各组独立重估两条方程，统一以实际2024年产值作为外推条件；差异按未四舍五入的结果计算。}
+\end{table}
+
+剔除2019年后，$b_c$由1.048971变为1.048608，$\lambda_i$由0.967033变为0.968416，2025年协调投资率由5.13\%变为5.10\%，下降约0.03个百分点。主要参数及最终比率变化较小，说明基准结果对单独剔除2019年观测不敏感；由于其他年份仍涉及统计范围变化，这一比较并未完全消除口径差异的影响。
+
+仅使用2000—2018年样本时，$b_c$升至1.076599，$b_i$由1.572035升至4.397403，$\lambda_i$降至0.748937，2025年协调投资率为7.12\%，较全样本高约1.99个百分点。三组的$\lambda_c$均位于0的边界，但其余参数对样本区间的反应并不一致。结合表\ref{tab:annual}可见，2019—2024年实际投入产出比较低，纳入这些年份后拟合关系随之调整。因此，5.13\%对单一年份的删除较为稳定，却不能视为不受样本区间影响的固定比例。
+
+\FloatBarrier
+\section{讨论与投资管理启示}
+\subsection{模型结果的解释范围}
+投资方程较高的滞后系数说明，当期产值与上期产值之间存在较强的拟合联系，这与林业活动的长期性具有一定关联。不过，模型中的滞后项同时吸收了技术、价格及其他持续变化因素，不能将该系数完全归结为某类林业项目的投资回收周期。非投资分配代理方程的边界解也表明，现有资料对双模型动态结构的支持并不充分。
+
+本文使用现价数据，产值和投资的变化同时包含价格与数量因素；林业与草原统计范围的调整还会影响不同时期的可比性。因此，实际比率与模型比率的差异主要用于描述历史变化及模型协调关系，不宜直接换算为现实资金缺口。后续研究可使用口径一致的增加值、资本形成及消费资料，并结合价格平减和动态估计方法改进测算。
+
+\subsection{林业投资管理的重点}
+林业投资管理应兼顾生态建设与产业经营的不同目标。生态修复、森林保护等项目的效益具有长期性和外部性，适宜结合生态改善程度、管护质量和长期成效评价资金使用；产业经营项目则需重点考察市场需求、成本控制、加工利用和经营现金流，避免用同一产值指标评价全部投资活动。
+
+资金安排还应重视跨年度衔接。对建设与管护周期较长的项目，应将前期投入、后续维护及经营支出统筹考虑，结合项目进度和绩效调整资金配置。与此同时，应完善林业与草原投资分类统计，明确投资完成额、产业产值和增加值之间的区别，为动态比较和政策评估提供一致的数据基础。
+
+\section{结论}
+本文基于2000—2024年25期官方统计资料，构建并估计考伊克双模型，获得2000—2025年我国林业模型协调投资率。实际投入产出比在2011年达到8.60\%，此后总体下降，2024年为\ActualTwentyFour\%；模型协调投资率由2000年的13.78\%降至2024年的5.17\%，2025年外推值约为\RateTwentyFive\%，对应模型协调投资额约5738亿元。
+
+样本敏感性检验显示，剔除2019年后的2025年协调投资率为5.10\%，而使用2000—2018年参数并固定实际2024年产值时为7.12\%。基准测算对单一年份的删除较为稳定，但对估计区间存在明显依赖。研究结果反映了给定代理变量、参数约束和统计序列下的协调关系。林业资金配置应结合生态与产业目标、项目回收周期及实际绩效综合判断，并通过完善统计口径和长期资金保障提高投资管理的针对性。
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0.35em}
+\bibitem{koyck} KOYCK L M. Distributed Lags and Investment Analysis[M]. Amsterdam: North-Holland Publishing Company, 1954.
+\bibitem{reports} 国家林业局，国家林业和草原局. 历年中国林业发展报告及中国林业和草原发展报告：年度报告公开资料[EB/OL]. [2026-11-08]. \url{https://www.forestry.gov.cn/lyj/1/ndfzbg.html}.
+\bibitem{yearbooks} 国家林业和草原局. 中国林业和草原统计年鉴：2019—2023年[EB/OL]. [2026-11-08]. \url{https://www.forestry.gov.cn/c/www/tjnj_1.jhtml}.
+\bibitem{yearbook2024} 国家林业和草原局. 中国林业和草原统计年鉴2024[EB/OL]. [2026-11-08]. 第10、117页. \url{https://www.forestry.gov.cn/u/cms/www/202609/08143845d8xm.pdf}.
+\bibitem{news2025} 中国新闻网. 2025年中国林草产业总产值近11万亿元[EB/OL]. (2026-01-15)[2026-11-08]. \url{https://www.chinanews.com.cn/cj/2026/01-15/10552617.shtml}.
+\end{thebibliography}
+\end{document}

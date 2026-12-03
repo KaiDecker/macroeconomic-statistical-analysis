@@ -1,0 +1,86 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=-4,fontset=fandol,oneside,openany]{ctexbook}
+\usepackage[a4paper,left=2.1cm,right=2.1cm,top=2.05cm,bottom=2.1cm,headheight=15pt,headsep=10pt,footskip=22pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs,longtable,tabularx,array,multirow,makecell}
+\usepackage{enumitem,needspace}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black,pdfauthor={课程课件整理},pdftitle={宏观经济统计分析（第二章至第八章）},bookmarksopen=true,bookmarksnumbered=true}
+
+% 正文、列表和公式的统一间距：源文件不再逐处控制版面。
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.1em}
+\linespread{1.10}
+\setlist[itemize]{leftmargin=1.55em,labelsep=.4em,itemsep=.08em,topsep=.2em,parsep=0pt,partopsep=0pt}
+\setlist[enumerate]{leftmargin=*,labelsep=.25em,itemsep=.1em,topsep=.2em,parsep=0pt,partopsep=0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.8}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+% 数值计数器保持 LaTeX 原生形式，显示格式集中在 ctexset 中。
+\renewcommand{\thetable}{\arabic{chapter}-\arabic{table}}
+\renewcommand{\thefigure}{\arabic{chapter}-\arabic{figure}}
+\ctexset{
+  chapter={name={第,章},number=\chinese{chapter},format=\raggedright\zihao{3}\bfseries,
+    aftername=\hspace{.45em},beforeskip=1.25ex,afterskip=.85ex,
+    break={\par\addpenalty{-200}\Needspace{5\baselineskip}},pagestyle=fancy},
+  section={name={,、},number=\chinese{section},format=\zihao{4}\bfseries,
+    aftername=\hspace{.12em},beforeskip=1.2ex plus .3ex minus .2ex,afterskip=.5ex},
+  subsection={name={（,）},number=\chinese{subsection},format=\normalsize\bfseries,
+    aftername=\hspace{.08em},beforeskip=.95ex plus .2ex minus .15ex,afterskip=.4ex},
+  subsubsection={name={,、},number=\arabic{subsubsection},format=\normalsize\bfseries,
+    aftername=\hspace{.08em},beforeskip=.8ex plus .2ex minus .15ex,afterskip=.3ex},
+  paragraph={name={（,）},number=\arabic{paragraph},format=\normalsize\bfseries,
+    aftername=\hspace{.08em},beforeskip=.7ex plus .2ex minus .1ex,afterskip=.25ex,runin=false}
+}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{2}
+% 目录使用原生写入 .toc 的机制，统一调整编号占位和层级缩进。
+\makeatletter
+\renewcommand*{\l@chapter}[2]{\ifnum\c@tocdepth>\m@ne\addpenalty{-200}\addvspace{.7ex}\begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth\leavevmode\bfseries\setlength\@tempdima{3.65em}\advance\leftskip\@tempdima\hskip-\leftskip #1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss #2}\par\endgroup\fi}
+\renewcommand*{\l@section}{\@dottedtocline{1}{.8em}{1.85em}}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{2.2em}{3.0em}}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 宏观经济统计分析}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+% 校订注：自动编号；页码指原始课件，不是本讲义页码。
+\definecolor{correctionink}{RGB}{38,83,117}
+\definecolor{reviewink}{RGB}{115,79,34}
+\newcounter{editnote}
+\newcommand{\CourseEditNote}[5]{%
+  \par\smallskip\noindent\begingroup\small\color{#1}%
+  \refstepcounter{editnote}%
+  \textbf{【#2\theeditnote{}｜原课件第#3页】#4}\par\noindent
+  #5\par\endgroup\smallskip
+}
+\newcommand{\Correction}[4]{\CourseEditNote{correctionink}{校订}{#1}{#2}{\textbf{原文：}#3\quad\textbf{理由及改法：}#4}}
+\newcommand{\ReviewNote}[4]{\CourseEditNote{reviewink}{待核}{#1}{#2}{\textbf{原文或数据：}#3\quad\textbf{核查说明：}#4}}

@@ -1,0 +1,340 @@
+% !TeX program = xelatex
+% UTF-8；单文件文档。图形由 TikZ 绘制，参考文献内嵌，无需外部图片或 bib 文件。
+% 独立编译时建议使用 XeLaTeX；交叉引用通常需要编译两遍。
+\documentclass[UTF8,a4paper,12pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{indentfirst}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={我国木材供需平衡的实物量分析与调控对策},pdfsubject={基于2023年数据的原木材积折算研究}}
+\definecolor{woodblue}{HTML}{376682}
+\definecolor{woodgreen}{HTML}{4D8076}
+\definecolor{woodgold}{HTML}{B48845}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\linespread{1.2}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\ctexset{
+  section={format=\large\heiti,beforeskip=1.0em,afterskip=0.45em},
+  subsection={format=\normalsize\heiti,beforeskip=0.7em,afterskip=0.25em}
+}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\RWE}{\mathrm{RWE}}
+\newcommand{\mthree}{\mathrm{m}^{3}}
+\newcommand{\figsource}[1]{\par\smallskip{\footnotesize\raggedright #1\par}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\urlstyle{same}
+\title{我国木材供需平衡的实物量分析与调控对策}
+\author{}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+  \vspace*{0.2em}
+  {\fontsize{17}{23}\selectfont\heiti\@title\par}
+  \end{center}
+  \vspace{0.4em}
+}
+\makeatother
+
+\begin{document}
+\maketitle
+\begingroup
+\small\linespread{1.12}\selectfont
+\noindent\textbf{摘要：}木材是国民经济和社会发展的重要基础材料，本文以2023年为基期，依据官方统计及公开行业资料，分析我国木材供需关系。结果表明，国内木材产量为11944万立方米；原木和锯材进口合计折原木8470.66万立方米，二者构成约2.04亿立方米的限定口径供给规模，其中进口占41.49\%。材种与用途匹配、森林经营周期、加工效率及贸易稳定性共同影响供需协调。建议在生态约束下提升商品林质量，推进节材与循环利用，完善分品种监测、进口多元化和库存调节机制。\par
+\smallskip
+\noindent\textbf{关键词：}木材供需；实物量核算；原木材积；资源利用效率；供应稳定性\par
+\endgroup
+
+\vspace{0.8em}
+\begin{center}
+\normalsize\bfseries
+A Physical-Quantity Analysis of China's Timber Supply and Demand\\[0.15em]
+and Strategies for Improving Their Balance
+\end{center}
+\begingroup
+\small\linespread{1.12}\selectfont
+\noindent\textbf{Abstract:} Timber is an important resource for national economic development. Using 2023 as the reference year, this study examines China's timber supply and demand based on official statistics and publicly available industry data. The results show that domestic timber production reached 119.44 million cubic metres, while combined roundwood and sawnwood imports amounted to 84.71 million cubic metres of roundwood equivalent. Together, domestic production and these imports provided approximately 204 million cubic metres of supply within the scope of this study, with imports accounting for 41.49\%. Matching timber types to end uses, forest management cycles, processing efficiency, and trade stability jointly influence the balance between supply and demand. Recommended measures include improving the quality of commercial forests within ecological constraints, promoting efficient timber use and recycling, and strengthening product-specific monitoring, import diversification, and inventory management.\par
+\smallskip
+\noindent\textbf{Keywords:} timber supply and demand; physical-quantity accounting; roundwood equivalent; resource efficiency; supply stability\par
+\endgroup
+\vspace{0.4em}
+
+\section{引言}
+木材广泛用于建筑、家具、包装、造纸和能源生产。不同用途所消耗的产品形态不同，计量单位也不一致：原木、锯材和部分人造板通常以立方米计量，纸浆、木炭及部分板材指标则以吨计量。若直接汇总各类产品产量，既无法准确判断资源需求，也可能把同一批木材在多个加工环节重复计入。因此，从实物量角度分析木材供需，首先应明确统计哪些产品及其生产、使用环节，再将不同产品折算为统一的原木材积，以便比较和汇总。
+
+林木生长周期较长，而木材需求会随建筑活动、家具订单和国际运输条件在短期内变化。这种差异使木材供需协调既表现为总量关系，也涉及材种、规格和用途的匹配。即使总体供应相对稳定，局部地区仍可能出现某类规格材短缺与其他产品库存积压并存的情况。因此，木材供需分析不仅要考察资源数量，还应关注供给结构、需求变化及市场调节能力。
+
+本文以2023年为研究年份，核算国内木材生产以及原木、锯材进口形成的供给规模，结合建筑需求变化和进口来源结构分析木材供需状况，并从森林经营、加工利用和贸易调节等方面讨论影响因素，提出促进供需协调的对策。
+
+已有研究曾采用计量经济模型分析我国木材供需变化及其影响因素\cite{he2011}。关于木材循环利用的研究则指出，废旧木材的分类、分选和污染处理会影响其再生利用效果\cite{besserer2021}。本文更侧重于利用2023年生产、贸易和建筑活动数据分析供给构成与需求变化方向，从而为政策制定提供实证依据。
+
+\section{数据来源与实物量核算方法}
+\subsection{数据来源与统计范围}
+国内木材产量及房地产相关指标采用国家统计局《中华人民共和国2023年国民经济和社会发展统计公报》\cite{nbs2023}。原木、锯材进口量及部分货源地结构采用木业网转载自《中国人造板》的《2023年中国木材进口概况》\cite{wood2023}，属于公开行业资料整理的分项统计。选择2023年作为案例基期，旨在保持生产、贸易和需求侧指标的年度一致性。
+
+本文的数量核算涵盖国内木材生产以及原木、锯材进口，统一折算为原木材积后分析供给构成。需求分析主要结合房屋新开工、竣工等指标，讨论不同使用环节的用材变化；在此基础上，进一步分析出口、库存和回收利用对供需平衡的作用。
+
+房屋新开工和竣工面积仅用于观察建筑用材需求的变化方向，供给规模核算与需求趋势分析分别展开。
+
+\subsection{折算系数及其适用条件}
+表\ref{tab:coef}列出本文采用的主要换算指标。设第$i$类产品数量为$q_i$，原木消耗折算系数为$a_i$，则其折原木材积为
+\begin{equation}
+  V_i^{\RWE}=a_iq_i .
+  \label{eq:convert}
+\end{equation}
+其中，$\RWE$表示原木材积当量，即生产某种木材产品所需的原木材积。以万立方米或万吨输入$q_i$时，按表中相应系数计算，结果统一以万立方米原木当量表示。进口锯材也按这一方法折算，以便与原木数量进行比较。
+
+\begin{table}[htbp]
+\centering
+\caption{木材产品原木消耗折算指标}
+\label{tab:coef}
+\small
+\begin{tabularx}{\textwidth}{Yccc}
+\toprule
+产品 & 产品计量单位 & 折原木系数 & 示例取值\\
+\midrule
+锯材 & $\mthree$ & $1.68\ \mthree/\mthree$ & 1.68\\
+细木工板 & $\mthree$ & $5.00\ \mthree/\mthree$ & 5.00\\
+刨花板 & $\mthree$ & $1.30$--$1.50\ \mthree/\mthree$ & 1.40\\
+纤维板 & 吨 & $3.20$--$3.50\ \mthree/\text{吨}$ & 3.35\\
+胶合板 & $\mthree$ & $2.20$--$2.50\ \mthree/\mthree$ & 2.35\\
+木炭 & 吨 & $5.50\ \mthree/\text{吨}$ & 5.50\\
+纸浆 & 吨 & $5.50\ \mthree/\text{吨}$ & 5.50\\
+\bottomrule
+\end{tabularx}
+\figsource{注：区间中值用于示例测算；原木本身的折算系数取1。}
+\end{table}
+
+应用折算系数时，应保持产品数量的计量单位与系数单位一致。例如，纤维板按吨折算，以立方米统计的数据需依据密度和含水率转换为质量后使用。纸浆折算则应区分木浆、非木浆和废纸浆，表中的5.50适用于以原木为投入的相应制浆情景。
+
+同类产品在计量单位一致时，系数变化可反映单位产品原木投入的变化。对于板材生产，还应区分原生木材、加工剩余物和回收木料，分别核算新投入的资源与循环利用的原料。
+
+\subsection{供需平衡式与重复计算控制}
+对于统计范围一致的第$i$类木材产品，其国内表观使用量可根据生产量、进出口量和库存变化计算：
+\begin{equation}
+  C_i=P_i+M_i-X_i-\Delta K_i,
+  \qquad \Delta K_i=K_{i,\text{期末}}-K_{i,\text{期初}} .
+  \label{eq:balance}
+\end{equation}
+其中，$P_i$、$M_i$、$X_i$分别为生产量、进口量和出口量，$\Delta K_i$表示期末与期初库存之差。库存增加会减少当期可使用量，库存释放则增加可使用量。$C_i$反映经库存调整后的国内表观使用量，包括最终使用和进入后续加工环节的投入，未单列的流通损耗也包含在内。缺少库存数据时，可用$P_i+M_i-X_i$计算表观消费量。
+
+跨加工环节汇总时，应避免同一批木材被重复计算。例如，原木加工为锯材后再制成家具，其数量已在原料投入时计入，后续产品不应再次作为新增木材需求累加。核算可从原料投入或最终用途入手，并保持统计范围与折算方法一致。锯材加工产生的边角料转用于人造板生产时，应作为加工环节之间的原料转用处理。
+
+图\ref{fig:flow}展示了木材从资源投入、加工使用到回收利用的过程。回收木料可替代部分原生木材，其节材作用应结合用途和实际替代比例计算。加工损耗若已包含在折算系数中，则在后续核算中不再重复计入。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  stage/.style={draw=black!55,rounded corners=2pt,align=center,
+    text width=3.5cm,minimum height=1.35cm,font=\small,inner sep=5pt},
+  flow/.style={->,thick,draw=woodblue}
+]
+\node[stage] (source) at (0,0) {国内原生木材\\进口原木及锯材};
+\node[stage] (process) at (4.65,0) {锯切与板材加工\\制浆及其他加工};
+\node[stage] (use) at (9.3,0) {国内使用\\出口及库存调整};
+\draw[flow] (source) -- (process);
+\draw[flow] (process) -- (use);
+\node[stage,minimum height=0.9cm] (recycle) at (4.65,-2.35) {剩余物及废旧木制品回收};
+\draw[flow] (use.south) |- node[pos=0.7,above,font=\scriptsize] {国内使用后回收} (recycle.east);
+\draw[flow] ([xshift=-0.6cm]process.south) -- node[left,font=\scriptsize] {加工剩余物} ([xshift=-0.6cm]recycle.north);
+\draw[flow] ([xshift=0.6cm]recycle.north) -- node[right,font=\scriptsize] {回用} ([xshift=0.6cm]process.south);
+\end{tikzpicture}
+\caption{木材实物量核算流程与循环利用路径}
+\label{fig:flow}
+\figsource{注：概念示意图，箭头表示木材及其制品在各环节间的流向。}
+\end{figure}
+\FloatBarrier
+
+\section{2023年木材供给规模与需求变化}
+\subsection{国内生产和进口分项}
+国家统计局公报显示，2023年全国木材产量为11944万立方米，比上年下降2.0\%\cite{nbs2023}。
+
+公开行业资料给出的2023年进口分项如表\ref{tab:imports}所示\cite{wood2023}。原木进口总量由针叶树原木2810.62万立方米和阔叶树原木992.31万立方米组成；锯材进口总量则由针叶树锯材1799.13万立方米和阔叶树锯材979.28万立方米组成。
+
+\begin{table}[htbp]
+\centering
+\caption{2023年原木及锯材进口量与原木当量折算结果}
+\label{tab:imports}
+\small
+\begin{tabularx}{\textwidth}{Yrrr}
+\toprule
+品类 & 实物量（万$\mthree$） & 折算系数 & 折原木（万$\mthree$）\\
+\midrule
+针叶树原木 & 2810.62 & 1.00 & 2810.62\\
+阔叶树原木 & 992.31 & 1.00 & 992.31\\
+针叶树锯材 & 1799.13 & 1.68 & 3022.54\\
+阔叶树锯材 & 979.28 & 1.68 & 1645.19\\
+\midrule
+原木小计 & 3802.93 & 1.00 & 3802.93\\
+锯材小计 & 2778.41 & 1.68 & 4667.73\\
+合计 & --- & --- & 8470.66\\
+\bottomrule
+\end{tabularx}
+\figsource{来源：进口实物量据文献\cite{wood2023}；原木当量按表\ref{tab:coef}所列系数计算。}
+\end{table}
+
+原木以材积直接计量，锯材按1.68的系数折算，两类产品进口量及其合计原木当量计算如下：
+\begin{align}
+ M_{\text{原木}}&=2810.62+992.31=3802.93,\\
+ M_{\text{锯材}}&=1799.13+979.28=2778.41,\\
+ M^{\RWE}_{\text{原木及锯材}}
+   &=3802.93+1.68\times2778.41 \notag\\
+   &\approx8470.66\quad\text{（万立方米）。}
+ \label{eq:imports}
+\end{align}
+
+从进口结构看，锯材折合原木当量4667.73万立方米，高于原木直接进口量，表明锯材是我国木材进口的重要组成部分。
+
+\subsection{国内生产与进口的供给构成}
+将国内木材产量与原木、锯材进口的原木当量加总，得到本文统计范围内的供给规模$G$：
+\begin{align}
+ G&=P_{\text{国内木材}}+M^{\RWE}_{\text{原木及锯材}} \notag\\
+  &=11944+8470.66=20414.66\quad\text{（万立方米）。}
+ \label{eq:gross}
+\end{align}
+这相当于约2.04亿立方米的原木当量，其中进口占41.49\%。这里的原木当量是统一计量后用于比较的折算指标：进口锯材仍以锯材形态进入我国，其折算值表示相应的原木资源当量，并非实际进口原木的数量。国内生产构成木材供给的主要来源，进口则提供了重要补充。图\ref{fig:supply}展示了国内木材产量、进口原木和进口锯材折算量的构成。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.34cm,font=\small]
+\foreach \y/\lab in {0/0,3/3000,6/6000,9/9000,12/12000}{
+  \draw[black!15] (0,\y)--(12.1,\y);
+  \node[left,font=\footnotesize] at (0,\y) {\lab};
+}
+\draw[->,black!70] (0,0)--(12.4,0);
+\draw[->,black!70] (0,0)--(0,13.65);
+\node[anchor=west,font=\footnotesize] at (0,14.15) {万立方米原木当量};
+\fill[woodblue] (1.2,0) rectangle (3.3,11.944);
+\fill[woodgreen] (5.0,0) rectangle (7.1,3.80293);
+\fill[woodgold] (8.8,0) rectangle (10.9,4.6677288);
+\node[above] at (2.25,11.944) {11944};
+\node[above] at (6.05,3.80293) {3802.93};
+\node[above] at (9.85,4.6677288) {4667.73};
+\node[below,align=center] at (2.25,-0.25) {国内木材产量};
+\node[below,align=center] at (6.05,-0.25) {进口原木};
+\node[below,align=center] at (9.85,-0.25) {进口锯材\\按1.68折算};
+\end{tikzpicture}
+\caption{2023年国内木材生产与原木、锯材进口的原木当量构成}
+\label{fig:supply}
+\figsource{来源：文献\cite{nbs2023,wood2023}及本文计算，合计20414.66万立方米原木当量。}
+\end{figure}
+
+上述供给规模及进口占比以国内木材产量和原木、锯材进口量为统计基础，尚未纳入其他木质产品贸易，也未扣除出口和库存变化。因此，该指标用于描述本文统计范围内的供给构成，不能单独用于判断全国木材供需缺口。完整的供需平衡还需结合终端需求、出口和库存变化，考察木材资源在国内生产与使用环节中的实际配置。
+
+\subsection{建筑需求收缩与使用环节分化}
+2023年房地产开发企业房屋新开工面积为95376万平方米，比上年下降20.4\%；房屋竣工面积为99831万平方米，增长17.0\%\cite{nbs2023}。新开工与竣工指标的方向不同，提示木材需求存在施工阶段差异：新开工减少可能压低模板等前端用材需求，竣工增长则可能对门窗、装修和家具形成阶段性支撑。后者是否转化为实际订单，还取决于交付、装修意愿和库存情况。
+
+建筑用材需求可按建筑面积与单位面积用材量进行估算，并结合模板周转次数、材料替代比例及建筑类型修正。新开工、施工和装修对应不同的用材环节，应分别考察。由于缺少统一的单位面积用材量等参数，本文利用新开工与竣工指标分析建筑用材需求的变化方向。
+
+\subsection{供给渠道存在品类差异}
+文献\cite{wood2023}显示，2023年我国进口针叶树锯材中俄罗斯占66.2\%；进口阔叶树锯材中泰国占45.9\%。两类锯材均较依赖主要货源地，供应稳定性与相应来源国的生产及贸易条件密切相关。由于不同材种在强度、外观、尺寸和加工性能上存在差异，主要货源地供应受阻时，替代材料的选择与验证也需要时间。
+\FloatBarrier
+
+\section{影响木材供需平衡的主要因素}
+\subsection{森林经营条件与供给调整周期}
+森林资源总量并不等于当年可供采伐量。林龄结构、树种适用性、采运条件和保护要求共同决定可进入市场的木材规模。《中华人民共和国森林法》第三十二条规定天然林全面保护制度，第五十四条规定按照消耗量低于生长量和森林分类经营管理原则编制年采伐限额\cite{forestlaw}。因此，木材供给增长必须服从生态与经营约束，不能把保护林资源简单视为可立即投入市场的储备。
+
+商品林扩大供给需要一定的培育周期，尤其是大径级材培育、材质改善和成材率提高，均依赖持续经营投入。因此，短期需求变化主要通过库存、进口和材料替代调节，中长期供给能力则依靠抚育经营、良种选育和树种结构优化。
+
+\subsection{加工效率与循环利用水平}
+在产品数量和质量要求不变的条件下，提高加工效率、降低原木消耗系数，可减少单位产品所需的原木投入。以10万立方米胶合板为例，按系数2.20、2.35和2.50计算，原木需求分别为22.0万、23.5万和25.0万立方米，体现了原料利用效率对资源需求的影响。
+
+若将2.35设为基准情景、2.20设为改进情景，在产量保持10万立方米时，原木需求可减少$(2.35-2.20)\times10=1.50$万立方米，较基准减少约6.38\%。这一情景测算表明，改善加工工艺和原料利用率具有节材潜力，具体效果取决于设备条件、产品要求及原料质量。
+
+剩余物与废旧木制品回收也可降低原生原料需求，但节约量受收集率、污染程度和可替代用途限制。木材废料经分类分选和必要处理后，可作为板材等产品的再生原料；污染控制和回收工艺会影响其材料化利用效果\cite{besserer2021}。因此，可优先延长木制品使用寿命，再进行材料回收，最后利用难以材料化部分的能源价值，避免可继续用于生产板材的木料过早转为燃料。
+
+\subsection{终端需求结构与加工能力配置}
+木材需求同时受到建筑、家具、包装和造纸等行业影响，各行业的景气变化并不同步。企业扩产若仅依据宏观总量，而未核对材种、规格和用途，就可能出现某类产品产能过剩与其他产品供应紧张并存。需求变化还会传导至加工结构，例如对成品规格材的偏好可能改变原木与锯材的进口组合，却不一定意味着同幅度的资源需求增长。
+
+因此，供需判断应关注“数量与质量是否匹配”。对结构用材，应考察强度分级、尺寸稳定性和认证要求；对家具装饰材，应考察外观、加工性能和供应连续性。总供给量相近的两种材种组合，其满足需求的能力可能明显不同。
+
+\subsection{贸易成本与库存波动}
+国际运费、汇率、交货周期及出口政策通过到岸价格和交付稳定性影响国内木材供应。企业在预期涨价时集中补库，可能放大短期采购需求；预期转弱时集中去库存，则可能使进口订单快速下降。因此，进口变化反映了终端需求、库存调整、国内替代和产品结构等因素的共同作用。
+
+为分析供给变化的数量影响，假设其他条件不变，式\eqref{eq:imports}中的两类进口当量同时减少10\%，则本文统计范围内的供给规模减少约847.07万立方米；若国内木材产量同时增加5\%，可增加供给597.20万立方米，两项变化合计使供给净减少约249.87万立方米。这一情景测算说明，应对进口波动需要协调国内生产、库存释放、采购调整与节材替代。
+
+\section{促进木材供需协调的对策}
+\subsection{完善分类统计与实物量核算体系}
+供需监测应同时记录产品实物量及其折合原木材积，并按产品、材种、来源地和用途分类。折算系数应与原料特点和加工条件相对应，以提高不同年份和产品之间的可比性。企业可衔接原料采购、加工投入、产品产出、剩余物利用和库存记录，为行业供需分析提供连续的数据支持。
+
+在此基础上，应将木质产品进出口、库存增减及再生原料利用纳入供需平衡表，统一中间产品的统计方法。对取值存在区间的折算系数，可结合敏感性分析考察其影响。例如，锯材进口量为2778.41万立方米时，折算系数每变化0.10，对应的原木当量将变化约277.84万立方米，因此应重视折算参数的合理选取。
+
+\subsection{在生态约束下提高国内供给质量}
+国内供给政策应以现有商品林的质量提升为重点，按立地条件开展抚育、更新和适度延长培育周期，并依据市场用途配置树种及目标径级。对具有培育优势的区域，可推动经营主体与加工企业建立长期合作，使林木培育计划与未来原料规格相衔接。
+
+保护林、生态敏感区域与商品林承担不同功能，应通过分类经营协调生态保护与木材生产。评价经营成效时，除年度木材产量外，还应关注森林更新、林分质量、土壤与水资源保护以及持续供给能力。
+
+\subsection{提高加工利用效率与回收利用水平}
+加工企业可将单位合格产品原生木材投入、干燥缺陷率、分等出材率和剩余物材料化利用率作为管理指标，通过优化下料、改进干燥和质量控制减少可避免的损失。对小径材和低等级原料，可在满足产品标准的条件下开展集成与重组利用，改善原料供给和终端性能之间的匹配。
+
+回收体系应围绕废旧家具、建筑模板及木质包装建立分类收集和处理流程，区分清洁木料与含涂层、胶黏剂或其他污染物的木料，并根据质量和环境要求安排再利用途径，提高回收木料对原生木材的有效替代水平。
+
+\subsection{优化进口来源与库存管理}
+进口多元化应以材种和用途为基础，评估候选货源的性能适配、合法来源、交货稳定性和综合成本。对于主要来源地占比较高、替代验证周期较长的产品，可提前建立合格供应商名录，并开展替代材料的小批量使用验证。
+
+库存安排则应根据实际消耗速度、交货周期和波动幅度制定。标准化程度较高、储存损耗可控的原料适合适度备货；规格变化快或资金占用较高的品类宜采用长期合同与滚动采购。公共应急安排应聚焦关键用途和明确的供应中断场景，避免无差别扩大储备造成库存损耗与市场扭曲。
+
+\subsection{完善需求监测和企业预警}
+建议将进口订单、到港量、库存周转、加工开工率和终端订单组合使用，并将新开工、竣工、装修等建筑活动分别观察。价格上涨若伴随库存下降和交期延长，可能提示供应趋紧；若主要表现为企业集中补库，则应防范预期推动的采购波动。预警机制应服务于采购节奏、物流调度和替代材料验证，减少企业依赖单一价格信号作出扩产或囤货决策。
+
+\section{结论}
+从实物量角度分析我国木材供需，需要统一计量单位与统计范围，避免加工环节重复计算。按锯材折算系数1.68计算，2023年原木及锯材进口合计折合8470.66万立方米原木当量，与国内木材产量11944万立方米共同构成约20414.66万立方米的供给规模，其中进口占41.49\%。在本文统计范围内，国内生产是木材供给的基础，进口发挥了重要补充作用。
+
+木材供需平衡还取决于材种与用途匹配、森林经营周期、加工效率及贸易稳定性。2023年房屋新开工与竣工面积变化方向不同，反映出建筑用材需求的阶段性差异；部分进口材种货源较为集中，则增加了供应管理的重要性。应将中长期的商品林质量提升与短期的采购、库存调节相结合，推进加工节材和循环利用，完善分类统计与需求监测，在保护生态功能的前提下提高资源利用效率和供给稳定性。
+
+本文依据现有生产、贸易和建筑活动数据分析供给规模与需求变化方向。后续研究可进一步整合木质产品进出口、终端使用、库存、加工投入产出和回收利用数据，建立覆盖生产、贸易与使用环节的年度供需平衡表，为木材资源配置和产业政策提供更完整的依据。
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0.5em}
+\bibitem{nbs2023}
+国家统计局.
+中华人民共和国2023年国民经济和社会发展统计公报[EB/OL].
+(2024-02-29)[2026-10-07].
+\url{https://www.stats.gov.cn/sj/zxfb/202402/t20240228_1947915.html}.
+
+\bibitem{wood2023}
+木业网.
+2023年中国木材进口概况[EB/OL].
+转载自《中国人造板》.
+(2024-06-12)[2026-10-07].
+\url{https://wood365.cn/Industry/IndustryInfo_280617.html}.
+
+\bibitem{forestlaw}
+全国人民代表大会常务委员会.
+中华人民共和国森林法（2019年修订）[EB/OL].
+国家林业和草原局网站.
+(2019-12-28)[2026-10-07].
+\url{https://www.forestry.gov.cn/c/www/gklcfl/300102.jhtml}.
+
+\bibitem{he2011}
+He H, Xu J.
+Projection of Timber Supply and Demand Trends in China Based on an Econometric Model[J].
+\textit{Forest Products Journal}, 2011, 61(7): 543--551.
+\url{https://doi.org/10.13073/0015-7473-61.7.543}.
+
+\bibitem{besserer2021}
+Besserer A, Troilo S, Girods P, et al.
+Cascading Recycling of Wood Waste: A Review[J].
+\textit{Polymers}, 2021, 13(11): 1752.
+\url{https://doi.org/10.3390/polym13111752}.
+\end{thebibliography}
+\end{document}

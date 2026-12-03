@@ -1,0 +1,21 @@
+本版为论文格式，共9页（1页封面和8页正文）。
+
+封面：
+参照指定 course_paper 论文，使用北京林业大学校徽和校名。
+课程：《宏观经济统计分析》；类型：课程作业。
+姓名、学号、班级沿用参考封面。修改上述信息请编辑 cover.tex。
+
+正文：
+字体、页边距、中英文摘要及标题层级参照此前木材供需论文。
+编辑 main.tex 后，用 XeLaTeX 连续编译两次。请保留 cover.tex、numbers.tex、annual_table.tex、sensitivity_table.tex、assets 和 figures 文件夹。
+
+计算资料：
+results.json 保存完整精度的模型结果与逐年数据。
+recalculate.py 可复算数值及图表，需 Python、NumPy、SciPy、Matplotlib。
+sensitivity.py 可独立复算三组样本的两条方程，并生成 sensitivity_results.json 和 sensitivity_table.tex；recalculate.py 也会自动更新这些结果。
+三组均固定实际2024年产值比较2025年协调投资率；2000—2018年组为参数敏感性比较，不是仅凭2018年信息进行的预测。
+数据口径与模型条件见正文，原始年鉴页码见 数据来源说明.md。
+
+图表字体与正文一致：中文 FandolSong，英文及数字 Latin Modern Roman。
+仅更新图表可运行 render_figure.py；需要系统提供 TeX Live 的 kpsewhich 命令及对应字体。
+引用使用右上角数字方括号；已删除原第二条网络教学资料。

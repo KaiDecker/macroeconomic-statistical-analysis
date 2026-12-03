@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+\input{preamble.tex}
+\begin{document}
+\frontmatter
+% 封面不参与页码锚点编号，目录仍从 i 开始。
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{3.2cm}
+  {\zihao{1}\bfseries 宏观经济统计分析\par}
+  \vfill
+  {\small 正文为校订后内容；蓝色校订注保留原文与修改理由，棕色待核注说明未决疑点。\par}
+  \vspace{0.8cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\begingroup
+\small\linespread{1.02}\selectfont
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\mainmatter
+% 原课件未提供第一章；只初始化一次计数器，其后 LaTeX 自动编号。
+\setcounter{chapter}{1}
+\input{chapters/chapter_02}
+\input{chapters/chapter_03}
+\input{chapters/chapter_04}
+\input{chapters/chapter_05}
+\input{chapters/chapter_06}
+\input{chapters/chapter_07}
+\input{chapters/chapter_08}
+\end{document}

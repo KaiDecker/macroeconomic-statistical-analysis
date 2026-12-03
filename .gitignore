@@ -18,6 +18,13 @@ __pycache__/
 *.toc
 *.xdv
 
+# Local lecture reference files
+/lecture/source_pdfs/
+/lecture/source_text/
+/lecture/assets/*
+!/lecture/assets/ch03_income_redistribution_diagram.png
+!/lecture/assets/ch03_lorenz_curve.png
+
 # System files
 .DS_Store
 Thumbs.db
